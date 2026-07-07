@@ -1,0 +1,65 @@
+package com.example.chatassistant;
+
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText messageBox;
+    Button sendButton;
+    ListView listView;
+
+    ArrayList<String> chatList;
+    ArrayAdapter<String> adapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+
+        listView = new ListView(this);
+        messageBox = new EditText(this);
+        messageBox.setHint("Type your message");
+
+        sendButton = new Button(this);
+        sendButton.setText("Send");
+
+        layout.addView(listView);
+        layout.addView(messageBox);
+        layout.addView(sendButton);
+
+        setContentView(layout);
+
+        chatList = new ArrayList<>();
+        adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, chatList);
+
+        listView.setAdapter(adapter);
+
+        sendButton.setOnClickListener(v -> {
+            String user = messageBox.getText().toString();
+
+            if (!user.isEmpty()) {
+                chatList.add("You: " + user);
+
+                String reply;
+
+                if (user.equalsIgnoreCase("hello")) {
+                    reply = "Hello! How can I help you?";
+                } else if (user.equalsIgnoreCase("how are you")) {
+                    reply = "I'm doing well. Thanks for asking!";
+                } else {
+                    reply = "Sorry, I don't understand.";
+                }
+
+                chatList.add("Bot: " + reply);
+                adapter.notifyDataSetChanged();
+                messageBox.setText("");
+            }
+        });
+    }
+}
