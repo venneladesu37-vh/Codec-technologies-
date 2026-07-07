@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(FoodDeliveryApp());
+}
+
+class FoodDeliveryApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Multi Vendor Food App",
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final List<Map<String, String>> foods = [
+    {
+      "vendor": "Pizza Hub",
+      "food": "Veg Pizza",
+      "price": "₹250",
+    },
+    {
+      "vendor": "Burger Point",
+      "food": "Cheese Burger",
+      "price": "₹180",
+    },
+    {
+      "vendor": "South Meals",
+      "food": "Veg Meals",
+      "price": "₹150",
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Multi Vendor Food Delivery"),
+        backgroundColor: Colors.orange,
+      ),
+      body: ListView.builder(
+        itemCount: foods.length,
+        itemBuilder: (context, index) {
+          return Card(
+            margin: EdgeInsets.all(10),
+            child: ListTile(
+              title: Text(foods[index]["food"]!),
+              subtitle: Text(
+                "${foods[index]["vendor"]}\n${foods[index]["price"]}",
+              ),
+              trailing: ElevatedButton(
+                child: Text("Order"),
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        "Order placed for ${foods[index]["food"]}",
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
